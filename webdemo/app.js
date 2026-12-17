@@ -3,7 +3,8 @@ const LOOK = 4;
 const LOOK_SEC = LOOK / FPS;
 
 const PRESETS = {
-  base: {label: 'MA9 0.90/0.65（base 推荐）', profile: 'default', smoothing: 'ma:9', high: 0.90, low: 0.65},
+  base: {label: 'EMA 0.3 0.90/0.65（base 推荐）', profile: 'default', smoothing: 'ema:0.3', high: 0.90, low: 0.65},
+  base_ma9: {label: 'MA9 0.90/0.65（base 稳定）', profile: 'default', smoothing: 'ma:9', high: 0.90, low: 0.65},
   edge: {label: 'MA9 0.90/0.60（400M 旧端侧）', profile: 'default', smoothing: 'ma:9', high: 0.90, low: 0.60},
   default: {label: 'MA9 0.80/0.40（旧默认）', profile: 'default', smoothing: 'ma:9', high: 0.80, low: 0.40},
   quiet: {label: 'MA9 0.85/0.42', profile: 'quiet', smoothing: 'ma:9', high: 0.85, low: 0.42},
@@ -13,7 +14,7 @@ const PRESETS = {
 };
 
 const state = {
-  preset: 'base', profile: 'default', smoothing: 'ma:9', high: 0.90, low: 0.65,
+  preset: 'base', profile: 'default', smoothing: 'ema:0.3', high: 0.90, low: 0.65,
   cloudEnabled: true, localActive: false, localScore: null, lastStartTarget: null,
 };
 let camVideo;
@@ -919,7 +920,7 @@ function init() {
   bind();
   state.preset = 'base';
   state.profile = 'default';
-  state.smoothing = 'ma:9';
+  state.smoothing = 'ema:0.3';
   state.high = 0.90;
   state.low = 0.65;
   updateControls();
