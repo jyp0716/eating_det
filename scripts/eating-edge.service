@@ -1,0 +1,17 @@
+[Unit]
+Description=Eating Detection RK3588 Edge Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/rk_eating
+Environment=PYTHONPATH=/opt/rk_eating/pylibs:/opt/rk_eating/scripts
+ExecStart=/usr/bin/python3 -u /opt/rk_eating/scripts/board_server.py --library /opt/rk_eating/librknnrt.so --model /opt/rk_eating/models/vision_base_384.rknn --tcn /opt/rk_eating/fixtures_base/tcn_heads.npz --port 8770
+Restart=always
+RestartSec=3
+StandardOutput=append:/opt/rk_eating/logs/board_server_base.log
+StandardError=append:/opt/rk_eating/logs/board_server_base.log
+
+[Install]
+WantedBy=multi-user.target

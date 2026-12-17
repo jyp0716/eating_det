@@ -129,6 +129,27 @@ PYTHONPATH=/opt/rk_eating/pylibs:/opt/rk_eating/scripts python3 scripts/board_rk
 
 `export_vision_onnx.py` 输出的是 `vision_model` 的 `pooler_output`（MultiheadAttentionPoolingHead），和训练特征一致；输入归一化是除以 255 后按 mean=std=0.5 做标准化（`preprocessor_config.json`）。
 
+## 开机自启
+
+板端服务已经用 systemd 托管，板子重启后会自动拉起 `board_server.py`。仓库里的 unit 模板是 `scripts/eating-edge.service`：
+
+```bash
+sudo cp scripts/eating-edge.service /etc/systemd/system/eating-edge.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now eating-edge
+sudo systemctl status eating-edge
+```
+
+查看状态和日志：
+
+```bash
+systemctl is-active eating-edge
+journalctl -u eating-edge -n 50 --no-pager
+# board_server 的 stdout 同时追加到 logs/board_server_base.log
+```
+
+如果手工改过 `--model` / `--tcn`，要同步修改 unit 的 `ExecStart` 后执行 `systemctl daemon-reload && systemctl restart eating-edge`。本地到板子的 SSH 端口转发仍需在 Mac 侧保持，可以用一个循环自动重连。
+
 ## 已知限制
 
 - RK3588 只有 CPU 和 NPU，视觉塔是瓶颈；base-384 FP16 约 2.6 fps（裸模型）或 0.9 到 2 fps（经网络与 Web 管线），还达不到稳定 2 fps 的实时性时，需要继续优化预处理、输入尺寸或尝试量化。
