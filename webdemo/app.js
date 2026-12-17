@@ -3,7 +3,7 @@ const LOOK = 4;
 const LOOK_SEC = LOOK / FPS;
 
 const state = {
-  profile: 'default', smoothing: 'ema', emaAlpha: 0.30, high: 0.90, low: 0.65,
+  profile: 'default', smoothing: 'ema', emaAlpha: 0.20, high: 0.90, low: 0.70,
   cloudEnabled: true, localActive: false, localScore: null, lastStartTarget: null,
 };
 let camVideo;
@@ -898,9 +898,9 @@ function init() {
   bind();
   state.profile = 'default';
   state.smoothing = 'ema';
-  state.emaAlpha = 0.30;
+  state.emaAlpha = 0.20;
   state.high = 0.90;
-  state.low = 0.65;
+  state.low = 0.70;
   updateControls();
   setPill('cam', 'CAMERA');
   updateEventList();

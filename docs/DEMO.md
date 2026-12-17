@@ -65,12 +65,12 @@ python webdemo/server.py --port 8766 \
 | 参数 | 选项 / 范围 | 默认 |
 |---|---|---:|
 | 平滑方式 | `MA9` 或 `EMA` | EMA |
-| EMA alpha | 0.10 到 0.50，步长 0.01，仅 EMA 生效 | 0.30 |
+| EMA alpha | 0.10 到 0.50，步长 0.01，仅 EMA 生效 | 0.20 |
 | high | 0.30 到 0.95 | 0.90 |
-| low | 0.15 到 0.70 | 0.65 |
+| low | 0.15 到 0.70 | 0.70 |
 
-- 当前 base e120 的阈值为 high 0.90 / low 0.65，优先降低虚警；均衡参考档是 0.75/0.375，代价是虚警更高，结果见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。
-- MA9 是 9 帧滑动平均，响应较慢但更稳。EMA 只保留一个 alpha：alpha 越大响应越快、噪声越明显，alpha 越小越平滑；默认 0.30。
+- 当前 base e120 的默认阈值为 high 0.90 / low 0.70，优先降低虚警；均衡参考档是 0.75/0.375，代价是虚警更高，结果见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。
+- MA9 是 9 帧滑动平均，响应较慢但更稳。EMA 只保留一个 alpha：alpha 越大响应越快、噪声越明显，alpha 越小越平滑；默认 0.20。
 - 平滑方式、alpha、high、low 改变后会重置当前摄像头会话再继续；select 和滑杆在 change 时生效，也可以点“应用配置”。
 - 关闭 EMA 时 alpha 滑杆置灰，不会影响 MA9。
 
