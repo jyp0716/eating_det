@@ -64,15 +64,16 @@ python webdemo/server.py --port 8766 \
 
 | 预设 | profile | 平滑 | high / low | 用途 |
 |---|---|---|---:|---|
-| **base 推荐** | default | MA9 | **0.75 / 0.375** | 当前 base e120 默认，和 400M default 工作点最接近 |
+| **base 推荐（保守）** | default | MA9 | **0.90 / 0.65** | 当前 base e120 默认，优先压低虚警 |
 | 400M 旧端侧 | default | MA9 | 0.90 / 0.60 | 400M 模型原默认，base 不建议 |
+| 均衡档 | default | MA9 | 0.75 / 0.375 | 召回/误报折中，虚警比默认档高 |
 | 旧默认 | default | MA9 | 0.80 / 0.40 | 保守档 |
 | quiet | quiet | MA9 | 0.85 / 0.42 | 更低误报 |
 | very_quiet | very_quiet | MA9 | 0.90 / 0.45 | 误报最低 |
 | sensitive | sensitive | MA9 | 0.70 / 0.35 | mil05 高召回 |
 | ema | ema | EMA 0.2 | 0.70 / 0.40 | 低延迟对照 |
 
-base e120 的 test 结果和档位建议见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。当前页面默认值是 `base` 预设：`default` profile、MA9、0.75/0.375。
+base e120 的 test 结果和档位建议见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。当前页面默认值是 `base` 预设：`default` profile、MA9、0.90/0.65。这个档位高于原来的 0.75/0.375，优先降低虚警，代价是召回和覆盖率会下降；如果现场需要更多召回，再考虑 0.75/0.375 或 0.80/0.40。
 
 参数（平滑方式、high、low、预设）变化后会重置当前摄像头会话再继续，避免旧分数和新参数混在一起。修改后需要点“应用配置”或触发 change。
 

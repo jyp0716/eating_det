@@ -32,8 +32,8 @@ SESSIONS_LOCK = threading.Lock()
 CLOUD_LOG = collections.deque(maxlen=80)
 HAND_STATE = None
 HAND_LOCK = threading.Lock()
-EDGE_HIGH = 0.75
-EDGE_LOW = 0.375
+EDGE_HIGH = 0.90
+EDGE_LOW = 0.65
 EDGE_URL = ""
 
 CLOUD_MODEL = os.environ.get("QWEN_MODEL", "qwen3.8-max")
