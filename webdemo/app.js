@@ -2,19 +2,8 @@ const FPS = 2;
 const LOOK = 4;
 const LOOK_SEC = LOOK / FPS;
 
-const PRESETS = {
-  base: {label: 'EMA 0.3 0.90/0.65（base 推荐）', profile: 'default', smoothing: 'ema:0.3', high: 0.90, low: 0.65},
-  base_ma9: {label: 'MA9 0.90/0.65（base 稳定）', profile: 'default', smoothing: 'ma:9', high: 0.90, low: 0.65},
-  edge: {label: 'MA9 0.90/0.60（400M 旧端侧）', profile: 'default', smoothing: 'ma:9', high: 0.90, low: 0.60},
-  default: {label: 'MA9 0.80/0.40（旧默认）', profile: 'default', smoothing: 'ma:9', high: 0.80, low: 0.40},
-  quiet: {label: 'MA9 0.85/0.42', profile: 'quiet', smoothing: 'ma:9', high: 0.85, low: 0.42},
-  very_quiet: {label: 'MA9 0.90/0.45', profile: 'very_quiet', smoothing: 'ma:9', high: 0.90, low: 0.45},
-  sensitive: {label: 'MA9 0.70/0.35（mil05）', profile: 'sensitive', smoothing: 'ma:9', high: 0.70, low: 0.35},
-  ema: {label: 'EMA0.2 0.70/0.40', profile: 'ema', smoothing: 'ema:0.2', high: 0.70, low: 0.40},
-};
-
 const state = {
-  preset: 'base', profile: 'default', smoothing: 'ema:0.3', high: 0.90, low: 0.65,
+  profile: 'default', smoothing: 'ema', emaAlpha: 0.30, high: 0.90, low: 0.65,
   cloudEnabled: true, localActive: false, localScore: null, lastStartTarget: null,
 };
 let camVideo;
@@ -629,35 +618,20 @@ function updateEventList() {
   }
 }
 
+function smoothingSpec() {
+  return state.smoothing === 'ema' ? 'ema:' + state.emaAlpha.toFixed(2) : 'ma:9';
+}
+
 function updateControls() {
-  $('preset').value = state.preset;
   $('smoothing').value = state.smoothing;
+  $('alpha').value = state.emaAlpha;
+  $('alphaVal').textContent = state.emaAlpha.toFixed(2);
+  $('alpha').disabled = state.smoothing !== 'ema';
+  $('alphaField').classList.toggle('disabled', state.smoothing !== 'ema');
   $('high').value = state.high;
   $('low').value = state.low;
   $('highVal').textContent = state.high.toFixed(2);
   $('lowVal').textContent = state.low.toFixed(2);
-}
-
-function setupPresets() {
-  const select = $('preset');
-  for (const [key, preset] of Object.entries(PRESETS)) {
-    const option = document.createElement('option');
-    option.value = key;
-    option.textContent = preset.label;
-    select.appendChild(option);
-  }
-}
-
-function applyPreset(name) {
-  const preset = PRESETS[name];
-  if (!preset) return;
-  state.preset = name;
-  state.profile = preset.profile;
-  state.smoothing = preset.smoothing;
-  state.high = preset.high;
-  state.low = preset.low;
-  updateControls();
-  if (camActive) restartCam();
 }
 
 function resetSession() {
@@ -745,7 +719,7 @@ async function camStep(token) {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
-        session_id: camSession, profile: state.profile, smoothing: state.smoothing,
+        session_id: camSession, profile: state.profile, smoothing: smoothingSpec(),
         high: state.high, low: state.low, image, frame_time: frameTime,
       }),
     });
@@ -862,11 +836,16 @@ async function checkHealth() {
 
 function bind() {
   camVideo = $('camVideo');
-  $('preset').addEventListener('change', (event) => applyPreset(event.target.value));
   $('smoothing').addEventListener('change', (event) => {
     state.smoothing = event.target.value;
+    updateControls();
     if (camActive) restartCam();
   });
+  $('alpha').addEventListener('input', (event) => {
+    state.emaAlpha = Number(event.target.value);
+    $('alphaVal').textContent = state.emaAlpha.toFixed(2);
+  });
+  $('alpha').addEventListener('change', () => { if (camActive) restartCam(); });
   $('high').addEventListener('input', (event) => {
     state.high = Number(event.target.value);
     $('highVal').textContent = state.high.toFixed(2);
@@ -916,11 +895,10 @@ function bind() {
 }
 
 function init() {
-  setupPresets();
   bind();
-  state.preset = 'base';
   state.profile = 'default';
-  state.smoothing = 'ema:0.3';
+  state.smoothing = 'ema';
+  state.emaAlpha = 0.30;
   state.high = 0.90;
   state.low = 0.65;
   updateControls();

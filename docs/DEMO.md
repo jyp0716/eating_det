@@ -60,42 +60,19 @@ python webdemo/server.py --port 8766 \
 
 ## 端侧配置
 
-页面预设：
+页面只保留平滑方式、EMA alpha 和阈值，profile 固定为 `default`：
 
-| 预设 | profile | 平滑 | high / low | 用途 |
-|---|---|---|---:|---|
-| **base 推荐（保守）** | default | **EMA 0.3** | **0.90 / 0.65** | 当前 base e120 默认，降低虚警并改善响应 |
-| base 稳定 | default | MA9 | 0.90 / 0.65 | 之前的稳版，可切回对比 |
-| 400M 旧端侧 | default | MA9 | 0.90 / 0.60 | 400M 模型原默认，base 不建议 |
-| 均衡档 | default | MA9 | 0.75 / 0.375 | 召回/误报折中，虚警比默认档高 |
-| 旧默认 | default | MA9 | 0.80 / 0.40 | 保守档 |
-| quiet | quiet | MA9 | 0.85 / 0.42 | 更低误报 |
-| very_quiet | very_quiet | MA9 | 0.90 / 0.45 | 误报最低 |
-| sensitive | sensitive | MA9 | 0.70 / 0.35 | mil05 高召回 |
-| ema | ema | EMA 0.2 | 0.70 / 0.40 | 低延迟对照 |
+| 参数 | 选项 / 范围 | 默认 |
+|---|---|---:|
+| 平滑方式 | `MA9` 或 `EMA` | EMA |
+| EMA alpha | 0.10 到 0.50，步长 0.01，仅 EMA 生效 | 0.30 |
+| high | 0.30 到 0.95 | 0.90 |
+| low | 0.15 到 0.70 | 0.65 |
 
-base e120 的 test 结果和档位建议见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。当前页面默认值是 `base` 预设：`default` profile、EMA 0.3、0.90/0.65。这个档位高于原来的 0.75/0.375，优先降低虚警，代价是召回和覆盖率会下降；EMA 0.3 比 MA9 响应更快，`base_ma9` 预设保留了原来的 MA9 0.90/0.65。如果现场需要更多召回，再考虑 0.75/0.375 或 0.80/0.40。
-
-参数（平滑方式、high、low、预设）变化后会重置当前摄像头会话再继续，避免旧分数和新参数混在一起。修改后需要点“应用配置”或触发 change。
-
-## 给朋友体验
-
-朋友能 SSH 到板子时，让他本机运行轻量代理即可，不需要 PyTorch 或模型文件：
-
-```bash
-git clone https://github.com/jyp0716/eating_det.git
-cd eating_det
-
-# 终端 1
-ssh -N -L 8770:127.0.0.1:8770 -p <ssh-port> <user>@<board-host>
-
-# 终端 2
-python3 webdemo/edge_proxy.py --port 8766 --edge-url http://127.0.0.1:8770
-```
-
-打开 <http://127.0.0.1:8766/>。`edge_proxy.py` 只依赖 Python 标准库，负责静态页面、`/api/frame` 和 `/api/reset` 转发、手部状态 `/api/hand`；`/api/cloud` 返回 503，页面检测到 `cloud_configured=false` 后会自动关闭云端开关。浏览器在 localhost 下可以正常使用摄像头，手部检测在浏览器本地运行，不占板端资源。
-
-注意：SSH 隧道只转发本机回环的 8770；不要把板端 8770 或 SSH 端口暴露到公网。板子连接地址、端口和密码由你单独发给朋友，不要写进仓库或公开链接。
+- 当前 base e120 的阈值为 high 0.90 / low 0.65，优先降低虚警；均衡参考档是 0.75/0.375，代价是虚警更高，结果见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。
+- MA9 是 9 帧滑动平均，响应较慢但更稳。EMA 只保留一个 alpha：alpha 越大响应越快、噪声越明显，alpha 越小越平滑；默认 0.30。
+- 平滑方式、alpha、high、low 改变后会重置当前摄像头会话再继续；select 和滑杆在 change 时生效，也可以点“应用配置”。
+- 关闭 EMA 时 alpha 滑杆置灰，不会影响 MA9。
 
 ## 手部坐标
 

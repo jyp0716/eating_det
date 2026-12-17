@@ -195,3 +195,4 @@ body { overflow: hidden; }
   .chart-card { min-height: 280px; }
   .events { max-height: 210px; }
 }
+.field.disabled { opacity: .45; }

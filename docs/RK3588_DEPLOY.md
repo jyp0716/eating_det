@@ -71,7 +71,7 @@ python webdemo/server.py --port 8766 --edge-url http://127.0.0.1:8770
 
 ### 板端参数
 
-base e120 推荐 `default` profile、MA9、`high=0.75`、`low=0.375`，对应 Web 页面默认的 `base` 预设；阈值来源见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。如有旧 400M 模型，它仍保留在板端时，可把 `--model` 和 `--tcn` 换回：
+base e120 当前推荐 `default` profile、`high=0.90`、`low=0.65`，平滑为 EMA alpha 0.30；Web 页面默认即此配置，可切 MA9 或在 0.10 到 0.50 调节 alpha。阈值来源见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BASE.md)。如有旧 400M 模型，它仍保留在板端时，可把 `--model` 和 `--tcn` 换回：
 
 ```bash
 --model /opt/rk_eating/models/vision_siglip2_so400m_384.rknn \

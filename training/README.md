@@ -69,7 +69,7 @@ python scripts/sweep_thresholds.py \
 | base e100 | 0.3014 | 0.3587 | 0.8791 | 0.394 / 1.48 | 0.614 / 6.53 |
 | base e120 | 0.3392 | 0.3738 | 0.8813 | 0.470 / 2.28 | 0.619 / 7.12 |
 
-base e120 当前推荐 `default` profile、EMA 0.3、`high=0.90`、`low=0.65`，优先压低虚警并改善响应；MA9 0.90/0.65 保留为稳定对照，`0.75/0.375` 是之前的均衡参考档。完整对比、收敛曲线说明和推荐档位见 [docs/EXPERIMENTS_BASE.md](../docs/EXPERIMENTS_BASE.md)。
+base e120 当前推荐 `default` profile、EMA、alpha 0.30、`high=0.90`、`low=0.65`，优先压低虚警并改善响应；平滑方式可在 MA9 和 EMA 间切换，alpha 范围 0.10 到 0.50。`0.75/0.375` 是之前的均衡参考档。完整对比、收敛曲线说明和推荐档位见 [docs/EXPERIMENTS_BASE.md](../docs/EXPERIMENTS_BASE.md)。
 
 ## 导出
 

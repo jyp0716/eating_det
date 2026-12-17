@@ -53,27 +53,20 @@
 
     <aside class="panel card">
       <h2>解码配置</h2>
-      <label class="field">预设
-        <select id="preset"></select>
-      </label>
       <label class="field">平滑方式
         <select id="smoothing">
-          <option value="ma:9">MA 9 帧（默认）</option>
-          <option value="ema:0.2">EMA alpha=0.2</option>
-          <option value="ema:0.3">EMA alpha=0.3</option>
-          <option value="ma:3">MA 3 帧</option>
-          <option value="ma:5">MA 5 帧</option>
-          <option value="ma:7">MA 7 帧</option>
-          <option value="ma:11">MA 11 帧</option>
-          <option value="median:9">Median 9 帧</option>
-          <option value="tri:9">Triangular 9 帧</option>
+          <option value="ma:9">MA 9 帧</option>
+          <option value="ema">EMA</option>
         </select>
+      </label>
+      <label class="field" id="alphaField">EMA alpha <span id="alphaVal" class="val">0.30</span>
+        <input id="alpha" type="range" min="0.10" max="0.50" step="0.01" value="0.30">
       </label>
       <label class="field">high <span id="highVal" class="val">0.90</span>
         <input id="high" type="range" min="0.30" max="0.95" step="0.01" value="0.90">
       </label>
-      <label class="field">low <span id="lowVal" class="val">0.60</span>
-        <input id="low" type="range" min="0.15" max="0.70" step="0.01" value="0.60">
+      <label class="field">low <span id="lowVal" class="val">0.65</span>
+        <input id="low" type="range" min="0.15" max="0.70" step="0.01" value="0.65">
       </label>
       <button id="applyBtn" class="btn primary full">应用配置</button>
     </aside>
