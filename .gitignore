@@ -1,0 +1,37 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.venv-*/
+.env
+.env.*
+*.rc
+.aliyunrc
+.credentials*
+
+# large artifacts and datasets
+artifacts/
+data/
+models/*
+!models/README.md
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.rknn
+*.npz
+*.npy
+*.mp4
+*.mov
+*.avi
+*.jpg
+*.jpeg
+*.png
+
+# training and service scratch
+*.pid
+extract_*.log
+auto_status.log
+auto_train.log
+train_epochs.log

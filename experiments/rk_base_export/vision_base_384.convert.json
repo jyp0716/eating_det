@@ -1,0 +1,32 @@
+{
+ "onnx": "/root/rk_base_export/onnx/vision_base_384.onnx",
+ "onnx_sha256": "8a4311b1b6a73622676c7d60168b24921a33de711bbf63aa7a90f960e4fe58ab",
+ "target_platform": "rk3588",
+ "do_quantization": false,
+ "optimization_level": 3,
+ "dynamic_input": null,
+ "steps": [
+  {
+   "step": "config",
+   "rc": 0,
+   "s": 0.0
+  },
+  {
+   "step": "load_onnx",
+   "rc": 0,
+   "s": 3.83
+  },
+  {
+   "step": "build",
+   "rc": 0,
+   "s": 19.76
+  },
+  {
+   "step": "export_rknn",
+   "rc": 0,
+   "s": 0.09
+  }
+ ],
+ "rknn_bytes": 196540415,
+ "rknn_sha256": "1db11c0aa46753946cbc9b0a186212560f35817fa0384b98105c17a27b3ba9cd"
+}

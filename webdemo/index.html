@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eating Trigger · Camera Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>Eating Trigger</h1>
+    </div>
+    <div class="top-actions">
+      <span id="health" class="badge">检查服务…</span>
+      <button id="startCamBtn" class="btn primary">开启摄像头</button>
+      <button id="stopCamBtn" class="btn danger" style="display:none">停止摄像头</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage card">
+      <div class="video-wrap">
+        <video id="camVideo" playsinline muted autoplay style="display:none"></video>
+        <canvas id="handCanvas" class="hand-overlay"></canvas>
+        <div id="camPlaceholder" class="placeholder">
+          <p>点击右上角“开启摄像头”</p>
+          <span>第一次会弹浏览器摄像头权限，点允许即可；也可以点右上角停止。</span>
+        </div>
+        <div class="overlay">
+          <div class="ov-row">
+            <span id="statePill" class="state cam">CAMERA</span>
+            <span id="scoreText" class="score">score --</span>
+            <span id="timeText" class="time">t=0.00s</span>
+          </div>
+          <div id="alertText" class="alert-text"></div>
+        </div>
+      </div>
+      <div class="stage-bar">
+        <div class="cam-controls">
+          <span class="hand-compact">手部 <b id="handX">--</b>, <b id="handY">--</b>
+            <label class="toggle"><input id="handToggle" type="checkbox" checked> 检测</label>
+          </span>
+        </div>
+        <div class="legend">
+          <span><i class="dot pred"></i>端侧触发</span>
+          <span><i class="dot cloud"></i>云端触发（横条）</span>
+          <span><i class="dot score"></i>分数</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel card">
+      <h2>解码配置</h2>
+      <label class="field">预设
+        <select id="preset"></select>
+      </label>
+      <label class="field">平滑方式
+        <select id="smoothing">
+          <option value="ma:9">MA 9 帧（默认）</option>
+          <option value="ema:0.2">EMA alpha=0.2</option>
+          <option value="ma:3">MA 3 帧</option>
+          <option value="ma:5">MA 5 帧</option>
+          <option value="ma:7">MA 7 帧</option>
+          <option value="ma:11">MA 11 帧</option>
+          <option value="median:9">Median 9 帧</option>
+          <option value="tri:9">Triangular 9 帧</option>
+        </select>
+      </label>
+      <label class="field">high <span id="highVal" class="val">0.90</span>
+        <input id="high" type="range" min="0.30" max="0.95" step="0.01" value="0.90">
+      </label>
+      <label class="field">low <span id="lowVal" class="val">0.60</span>
+        <input id="low" type="range" min="0.15" max="0.70" step="0.01" value="0.60">
+      </label>
+      <button id="applyBtn" class="btn primary full">应用配置</button>
+    </aside>
+
+  <section class="card chart-card">
+    <div class="card-head">
+      <h2>分数与触发</h2>
+      <div class="head-actions">
+        <span id="cloudCompare" class="compare-note">等待画面…</span>
+        <label class="toggle"><input id="cloudToggle" type="checkbox" checked> 云端对比</label>
+      </div>
+    </div>
+    <div class="compare">
+      <div class="compare-item local">
+        <span class="compare-label">端侧</span>
+        <span id="cloudLocalState" class="state quiet">QUIET</span>
+      </div>
+      <div class="compare-item cloud">
+        <span class="compare-label">云端</span>
+        <span id="cloudState" class="state quiet">QUIET</span>
+      </div>
+    </div>
+    <canvas id="chart" height="240"></canvas>
+    <div class="chart-scroll-row">
+      <input id="chartScroll" type="range" min="0" max="0" step="0.1" value="0" aria-label="历史时间轴滚动条">
+      <button id="chartLiveBtn" class="btn">回到实时</button>
+      <span id="chartRange" class="hint">等待数据</span>
+    </div>
+  </section>
+
+  <section class="card events-card">
+    <h2>触发事件</h2>
+    <ul id="eventList" class="events"></ul>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <span>端侧运行在本机；云端对比按需调用，仅用于交互与实时响应演示。</span>
+  </footer>
+</div>
+<script src="/hands/hands.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

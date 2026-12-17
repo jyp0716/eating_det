@@ -1,0 +1,32 @@
+{
+ "onnx": "/root/rk_eating_export/onnx/vision_siglip2_so400m_384.onnx",
+ "onnx_sha256": "2d734909de31a0c3876fb5cf0ecefc58b6bd55e76acf91cf590807e1ecacadea",
+ "target_platform": "rk3588",
+ "do_quantization": false,
+ "optimization_level": 3,
+ "dynamic_input": null,
+ "steps": [
+  {
+   "step": "config",
+   "rc": 0,
+   "s": 0.0
+  },
+  {
+   "step": "load_onnx",
+   "rc": 0,
+   "s": 15.58
+  },
+  {
+   "step": "build",
+   "rc": 0,
+   "s": 40.55
+  },
+  {
+   "step": "export_rknn",
+   "rc": 0,
+   "s": 0.31
+  }
+ ],
+ "rknn_bytes": 891947456,
+ "rknn_sha256": "8296949b0650ccc089368e1b4fa979fcfcefaf8e63780767d6109cf22d6f687d"
+}

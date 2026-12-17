@@ -1,0 +1,20 @@
+{
+  "default": {
+    "videos": 63,
+    "positive_frames": 5573,
+    "frames": 134397,
+    "frame_ap": 0.23969003658027385,
+    "frame_auc": 0.8474654567889763,
+    "valid_positive_frames": 5573,
+    "valid_frame_ap": 0.2886754034086431
+  },
+  "sensitive": {
+    "videos": 63,
+    "positive_frames": 5573,
+    "frames": 134397,
+    "frame_ap": 0.2616094556825542,
+    "frame_auc": 0.8524361843252044,
+    "valid_positive_frames": 5573,
+    "valid_frame_ap": 0.3100928206972968
+  }
+}
