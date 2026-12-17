@@ -77,6 +77,25 @@ base e120 的 test 结果和档位建议见 [EXPERIMENTS_BASE.md](EXPERIMENTS_BA
 
 参数（平滑方式、high、low、预设）变化后会重置当前摄像头会话再继续，避免旧分数和新参数混在一起。修改后需要点“应用配置”或触发 change。
 
+## 给朋友体验
+
+朋友能 SSH 到板子时，让他本机运行轻量代理即可，不需要 PyTorch 或模型文件：
+
+```bash
+git clone https://github.com/jyp0716/eating_det.git
+cd eating_det
+
+# 终端 1
+ssh -N -L 8770:127.0.0.1:8770 -p <ssh-port> <user>@<board-host>
+
+# 终端 2
+python3 webdemo/edge_proxy.py --port 8766 --edge-url http://127.0.0.1:8770
+```
+
+打开 <http://127.0.0.1:8766/>。`edge_proxy.py` 只依赖 Python 标准库，负责静态页面、`/api/frame` 和 `/api/reset` 转发、手部状态 `/api/hand`；`/api/cloud` 返回 503，页面检测到 `cloud_configured=false` 后会自动关闭云端开关。浏览器在 localhost 下可以正常使用摄像头，手部检测在浏览器本地运行，不占板端资源。
+
+注意：SSH 隧道只转发本机回环的 8770；不要把板端 8770 或 SSH 端口暴露到公网。板子连接地址、端口和密码由你单独发给朋友，不要写进仓库或公开链接。
+
 ## 手部坐标
 
 检测在浏览器端运行 MediaPipe Hands，资源位于 `webdemo/hands/`，不依赖 CDN。每个摄像头画面最多检测 2 只手，主显示面积最大的那只；视频上画出骨架、bbox 和中心十字，状态栏只显示归一化的 `X, Y`。
@@ -124,6 +143,7 @@ window.addEventListener('handupdate', (event) => {
 - `webdemo/app.js`：摄像头采集、端侧请求、端云状态对比、平滑、手部检测、图表
 - `webdemo/style.css`：单屏自适应布局
 - `webdemo/server.py`：本地 HTTPServer、端侧代理/本机推理、云端 Qwen 调用、手部状态
+- `webdemo/edge_proxy.py`：给朋友体验用的纯标准库轻量代理，只转发板端推理，无云端
 - `webdemo/hands/`：MediaPipe Hands 运行时与模型
 - `scripts/board_server.py`：RK3588 板端 HTTP 服务
 - `scripts/tcn_numpy.py`：板端 numpy TCN

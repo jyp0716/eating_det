@@ -845,6 +845,12 @@ async function checkHealth() {
         ? '当前端侧推理运行在 RK3588 板端（base-384 RKNN FP16，单帧约 0.38 到 0.53 秒）；云端请求由本机转发。'
         : '当前端侧推理运行在本机 Mac（MPS）；RK3588 板端暂未连通。';
     }
+    if (data.cloud_configured === false) {
+      $('cloudToggle').checked = false;
+      $('cloudToggle').disabled = true;
+      state.cloudEnabled = false;
+      resetCloudUI('云端对比未启用');
+    }
   } catch (error) {
     $('health').textContent = '服务不可用';
     $('health').className = 'badge err';

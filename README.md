@@ -90,7 +90,26 @@ python webdemo/server.py --port 8766 \
 
 手部位置在浏览器端由 MediaPipe Hands 检测，约 10 Hz，叠加在摄像头画面中，并在状态栏显示归一化 `X, Y`。坐标相对整个摄像头画面，左上角 (0,0)，右下角 (1,1)，不镜像；完整数据和云台接入方式见 [docs/DEMO.md](docs/DEMO.md#手部坐标)。
 
-### 4. RK3588 板端
+### 5. 把体验链接/代理发给朋友
+
+如果朋友能 SSH 到 RK3588 板子，推荐让他在自己电脑上跑一个纯标准库的轻量代理。不需要装 PyTorch、不需要模型文件，也不需要你的 Mac 一直开着：
+
+```bash
+git clone https://github.com/jyp0716/eating_det.git
+cd eating_det
+
+# 终端 1：把板端 8770 转到本机（地址、端口和密码用你现有的板子连接方式）
+ssh -N -L 8770:127.0.0.1:8770 -p <ssh-port> <user>@<board-host>
+
+# 终端 2：起页面和端侧代理
+python3 webdemo/edge_proxy.py --port 8766 --edge-url http://127.0.0.1:8770
+```
+
+打开 <http://127.0.0.1:8766/>。浏览器在 localhost 下可以正常申请摄像头权限；端侧推理走 RK3588，手部检测在浏览器本地运行。轻量代理不包含云端 Qwen 对比，页面会自动关闭“云端对比”开关。
+
+如果不想让朋友装任何东西，可以在你的 Mac 上把当前 Web 服务通过 HTTPS 隧道暴露出去（例如 Cloudflare quick tunnel / ngrok），再把公网地址给他；这样需要你的 Mac 保持运行，云端对比也可用。公开链接不要长期保留，演示结束后及时关掉。
+
+### 6. RK3588 板端
 
 ```bash
 cd /opt/rk_eating
